@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrailGuard — a safety band for hikers</title>
+  <meta name="description" content="TrailGuard is a low-cost wristband for hikers in Pakistan that detects falls and sends a guardian the hiker's GPS location, even on trails with no WiFi or mobile signal.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+
+<nav class="nav solid" aria-label="Main" id="top">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="">TrailGuard</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <ul id="nav-links">
+    <li><a href="#band">The band</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#business">Business</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#team">About us</a></li>
+    <li><a href="#preorder">Pre-order</a></li>
+    <li><a href="live.html">Live data</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div id="hero-band" aria-label="3D model of the TrailGuard band. Drag to rotate."></div>
+  <p class="hero-hint" aria-hidden="true">Drag the band to turn it</p>
+
+  <div class="hero-content">
+    <h1>Every hiker <span>gets home.</span></h1>
+    <div class="hero-side">
+      <p>TrailGuard is a low-cost wristband that sends a hiker's GPS location to their guardian when they press SOS or fall — over WiFi today, and soon over a trail radio network that works with no WiFi or mobile signal.</p>
+      <div class="hero-actions">
+        <a class="btn btn-oxide" href="#preorder">Pre-order a band</a>
+        <a class="btn btn-ghost" href="live.html">See live data</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="targets" aria-label="Key facts">
+    <div><strong>PKR 9,000</strong><span>basic band, about 8,000 for students</span></div>
+    <div><strong>No monthly fee</strong><span>the LoRa trail network has no SIM or carrier cost</span></div>
+    <div><strong>≤ 30 s</strong><span>target for an SOS to be acknowledged on a covered trail</span></div>
+  </div>
+</header>
+
+<main>
+
+<section class="problem" id="problem">
+  <div class="wrap problem-grid">
+    <div class="problem-photo photo" role="img" aria-label="A hiker on a forest trail"></div>
+    <div class="problem-copy">
+      <h2>On a quiet trail, a fall can go unnoticed for hours.</h2>
+      <p class="lede">Hikers slip, faint from exhaustion or get lost — often alone or in small groups. On the Margalla Hills and in the northern valleys, help depends on someone knowing where they are.</p>
+      <ul class="facts">
+        <li><b>Mobile coverage is weak or absent</b>And a phone can be lost, broken or out of battery after a fall.</li>
+        <li><b>Families find out too late</b>Friends and family often don't know where someone is until hours after they were due back.</li>
+        <li><b>The devices that solve this cost too much</b>Satellite communicators work well, but cost far more than most local hikers will spend.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Inside the band</h2>
+      <p class="lede">The band has four jobs: detect falls, know its location, read vitals, and get an alert out. Turn the model, open the case, and click any part to see what it does.</p>
+    </div>
+    <div class="explorer">
+      <div class="stage">
+        <div id="band-stage" aria-label="Interactive 3D model of the TrailGuard band"></div>
+        <div class="stage-tools">
+          <button class="btn btn-ghost" id="open-case" aria-pressed="false">Open the case</button>
+          <button class="btn btn-ghost" id="spin" aria-pressed="true">Auto-rotate</button>
+        </div>
+      </div>
+      <aside class="part-info" aria-live="polite">
+        <h3 id="part-name">ESP32</h3>
+        <div class="pins" id="part-pins"></div>
+        <p id="part-text"></p>
+        <div class="part-list" id="part-list" aria-label="Choose a part"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How an SOS gets out with no signal</h2>
+      <p class="lede">Today the band alerts over WiFi through Blynk. The next version adds a LoRa radio, so an SOS hops along the trail to a gateway even where there is no WiFi or mobile network.</p>
+    </div>
+    <ol class="steps steps-5">
+      <li><h3>SOS</h3><p>The hiker holds SOS for 1.5 seconds, or the band detects a fall.</p></li>
+      <li><h3>Radio packet</h3><p>The band sends a short LoRa message with its ID, GPS position and battery level.</p></li>
+      <li><h3>Relay</h3><p>Solar relay nodes along the trail repeat the message until it reaches the gateway.</p></li>
+      <li><h3>Acknowledged</h3><p>The gateway answers, and the band shows that help has been notified.</p></li>
+      <li><h3>Guardian alerted</h3><p>With internet, the gateway sends a push notification, e-mail or SMS. Without it, it sounds an alarm at the trailhead or rescue post.</p></li>
+    </ol>
+    <div class="modes">
+      <div>
+        <h3>Two modes</h3>
+        <p>The mode button switches between <b>NORMAL</b> and <b>HIKING</b>. In HIKING mode the location streams every 10 seconds, so the guardian can follow the hike live.</p>
+      </div>
+      <p class="note">Range depends heavily on hills, trees and antenna placement, so every range figure is measured on the real trail before a trail is called covered.</p>
+    </div>
+    <figure class="diagram">
+      <img src="assets/block-diagram.png" alt="Block diagram of the prototype: sensors and GPS feed the ESP32, which sends alerts over WiFi to Firebase and Blynk, or as SMS through a GSM module, to the guardian's phone." loading="lazy">
+      <figcaption>Prototype wiring from our project proposal. This build reaches the guardian over WiFi or a GSM module; the LoRa version replaces that path with the trail network above.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="business" id="business">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The business</h2>
+      <p class="lede">The lowest-cost SOS band for students and casual hikers — one that still works where there is no WiFi and no mobile network. The first pilot is one Margalla Hills trail in Islamabad.</p>
+    </div>
+
+    <h3 class="sub">Who it's for</h3>
+    <div class="biz-grid">
+      <article>
+        <h4>First</h4>
+        <p>University students and casual hikers in Islamabad and Rawalpindi, including hiking clubs and solo hikers who can't afford a smartwatch or satellite device.</p>
+      </article>
+      <article>
+        <h4>Next</h4>
+        <p>Tour operators and trekking guides in Gilgit-Baltistan, Swat, Kaghan and Naran, who can rent bands to tourists.</p>
+      </article>
+      <article>
+        <h4>Also</h4>
+        <p>Elderly people who walk alone, field workers, school and university trip organisers, and families who want to keep track of a relative.</p>
+      </article>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Where TrailGuard fits</h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Option</th><th scope="col">Strength</th><th scope="col">Drawback</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Satellite communicators<br><small>Garmin inReach, SPOT, Zoleo</small></th><td>Reliable worldwide</td><td>Expensive to buy and subscribe to</td></tr>
+            <tr><th scope="row">Smartwatches<br><small>Apple, Garmin, Samsung</small></th><td>Good fall detection</td><td>Costly, and need a phone or cellular plan</td></tr>
+            <tr><th scope="row">Phone apps<br><small>Live location sharing</small></th><td>Free</td><td>Need signal and battery</td></tr>
+            <tr class="us"><th scope="row">TrailGuard</th><td>Lowest cost; works with no WiFi or mobile signal on covered trails</td><td>Only works within range of its nodes, so coverage grows trail by trail</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">How it makes money</h3>
+        <ul class="facts">
+          <li><b>Band sales</b>Basic band about PKR 9,000 (students about 8,000); Plus band with fall detection, display and heart rate about PKR 12,000.</li>
+          <li><b>Rentals and club packs</b>Clubs, outdoor shops and tour operators rent bands per hike (PKR 300–500) or buy a discounted pack of 10.</li>
+          <li><b>Trail network partners</b>Sponsors, universities, tourism bodies and clubs fund the relay nodes, so hikers pay no monthly fee on covered trails.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:4rem">Unit economics</h3>
+    <div class="table-scroll">
+    <table class="econ">
+      <thead><tr><th scope="col"></th><th scope="col">Basic band<br><small>SOS, GPS, LoRa</small></th><th scope="col">Plus band<br><small>adds fall detection, display, heart rate</small></th><th scope="col">Solar relay node</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Electronics</th><td>4,500–5,500</td><td>6,000–7,000</td><td>3,000–3,500</td></tr>
+        <tr><th scope="row">Battery, charging, solar</th><td>800–1,000</td><td>800–1,000</td><td>1,500–2,000</td></tr>
+        <tr><th scope="row">Case and strap</th><td>500–800</td><td>600–900</td><td>800–1,200</td></tr>
+        <tr><th scope="row">PCB and assembly</th><td>500–1,000</td><td>800–1,200</td><td>300–600</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Total cost</th><td>6,300–8,300</td><td>8,200–10,100</td><td>5,600–7,300</td></tr>
+        <tr><th scope="row">Price</th><td>9,000 (students ~8,000)</td><td>12,000</td><td>9,000 per node, partner-funded</td></tr>
+      </tfoot>
+    </table>
+    </div>
+    <p class="note">All amounts in PKR, estimated. At PKR 9,000 and a cost near 7,000 the basic band earns about PKR 2,000, less at the student price, so the plan depends on cutting cost at 500+ units and on partners paying for nodes.</p>
+
+    <h3 class="sub" style="margin-top:4rem">A three-year scenario</h3>
+    <div class="table-scroll">
+    <table class="econ">
+      <thead><tr><th scope="col"></th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bands sold</th><td>150</td><td>600</td><td>2,000</td></tr>
+        <tr><th scope="row">Band revenue</th><td>1.35 M</td><td>5.4 M</td><td>18.0 M</td></tr>
+        <tr><th scope="row">Partner-funded nodes</th><td>6</td><td>20</td><td>60</td></tr>
+        <tr><th scope="row">Node revenue</th><td>0.05 M</td><td>0.18 M</td><td>0.54 M</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total revenue</th><td>~1.4 M</td><td>~5.6 M</td><td>~18.5 M</td></tr></tfoot>
+    </table>
+    </div>
+    <p class="note">PKR. A planning scenario, not a forecast: it assumes an average band price of PKR 9,000, no monthly fee, and partner-funded nodes. It's only reachable if the band is reliable with a low false-alarm rate.</p>
+  </div>
+</section>
+
+<section class="roadmap photo" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From one band to a trail network</h2>
+      <p class="lede" style="color:rgba(238,240,234,.85)">Each stage has to pass its goal before the next one starts.</p>
+    </div>
+    <ol class="road road-5">
+      <li><h3>V1</h3><span class="when">Now</span><p>ESP32, GPS, SOS and mode buttons, Blynk alerts over WiFi.</p><p class="goal">Goal: real outdoor GPS fix and an SOS received on a phone.</p></li>
+      <li><h3>V1.5</h3><span class="when">Next</span><p>Adds fall detection (MPU6050), an OLED display and a heart-rate sensor.</p><p class="goal">Goal: few false alarms in real movement tests.</p></li>
+      <li><h3>V2</h3><span class="when">LoRa link</span><p>A LoRa radio in the band and one gateway: SOS with no WiFi or mobile network.</p><p class="goal">Goal: SOS received at the gateway from about 500 m on a real trail.</p></li>
+      <li><h3>V3</h3><span class="when">First trail</span><p>Solar relay nodes along one Margalla trail and a gateway at the trailhead.</p><p class="goal">Goal: whole trail covered, SOS acknowledged within 30 s.</p></li>
+      <li><h3>V4</h3><span class="when">Scale</span><p>More trails, group tracking, community-run nodes, receivers for clubs and rescue posts.</p><p class="goal">Goal: partner-funded nodes, network runs without daily founder work.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="growth" id="growth">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Getting it onto trails</h2>
+      <p class="lede">Prove it works, put it in students' hands, then grow one tested trail at a time.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Go-to-market</h3>
+        <ol class="plain-steps">
+          <li><b>Prove it.</b> Test the LoRa link outdoors and record range, lost packets, fall tests and battery life. Film an SOS arriving with no signal.</li>
+          <li><b>Student pilot.</b> Lend 15–20 bands to university hiking societies on one Margalla trail, with a trailhead gateway and two or three relay nodes.</li>
+          <li><b>Student pricing.</b> A student discount, club packs and per-hike rentals keep it within a student budget.</li>
+          <li><b>Content.</b> YouTube and Instagram videos of builds and range tests.</li>
+          <li><b>Partners.</b> Park management, hiking clubs, outdoor shops and rescue services such as Rescue 1122 host nodes and receive alerts.</li>
+          <li><b>Trail by trail.</b> A new trail is added only once the last one has a working, tested network.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sub">Next 90 days</h3>
+        <ul class="checks dark">
+          <li>Solder the build on perfboard and check the charging circuit</li>
+          <li>Get a real outdoor GPS fix and confirm real coordinates in alerts</li>
+          <li>Buy two LoRa modules on a frequency allowed in Pakistan and test a band-to-gateway link</li>
+          <li>Range-test on open ground, among trees and on a hillside, logging signal and lost packets every 100 m</li>
+          <li>Design the SOS packet with an acknowledgement, forwarded to Blynk when the gateway is online</li>
+          <li>Build one solar relay node and test it on part of a Margalla trail</li>
+          <li>Add fall detection and the OLED, and plan an original case and PCB</li>
+          <li>Ask 20 students what they would pay for a band that works with no signal</li>
+        </ul>
+        <h3 class="sub" style="margin-top:2.5rem">Funding</h3>
+        <p>A first round of roughly <b>PKR 1.5–2.5 million</b> reaches the pilot: LoRa band and relay-node prototypes, 20 test bands, 6–10 trail nodes, range testing, a basic guardian alert path, and legal and radio-rule checks. We're looking at university and national incubators, the Ignite National Technology Fund, startup competitions and angel investors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="risks" id="risks">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Risks we're planning for</h2>
+      <p class="lede">A safety product has to earn trust. These are the things that could go wrong, and what we'll do about each.</p>
+    </div>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Risk</th><th scope="col">Why it matters</th><th scope="col">What we'll do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Licensing</th><td>The open project that inspired our prototype is CC BY-NC-SA, which doesn't allow commercial use.</td><td>Use our own firmware, circuit and case for any product, or get written permission from the original author.</td></tr>
+        <tr><th scope="row">False alarms or missed falls</th><td>A safety product that fails loses trust.</td><td>Test with many real movements, and add a cancel window before a fall alert goes out.</td></tr>
+        <tr><th scope="row">Radio range and coverage</th><td>Range varies with hills, trees and antenna height; outside the network the band sends nothing.</td><td>Measure every trail, place nodes from real tests, show which trails are covered, and show on the band whether its SOS was acknowledged.</td></tr>
+        <tr><th scope="row">Node reliability and security</th><td>Nodes can lose power, be damaged by weather, or be stolen.</td><td>Solar charging, weatherproof and discreet cases, regular checks and spare units.</td></tr>
+        <tr><th scope="row">Radio rules</th><td>Allowed LoRa frequency and power depend on the country.</td><td>Check Pakistan's current PTA rules before choosing a frequency and before selling.</td></tr>
+        <tr><th scope="row">Permission to place nodes</th><td>Trails are often on park or private land.</td><td>Get written permission from park management, clubs or landowners first.</td></tr>
+        <tr><th scope="row">Battery safety</th><td>Li-ion cells can be dangerous if shorted or overcharged.</td><td>Protected cells and charging modules, thorough testing, and certification.</td></tr>
+        <tr><th scope="row">Liability</th><td>Someone may rely on the band in an emergency.</td><td>Never claim it's a medical device or a guaranteed rescue service; publish clear terms of use.</td></tr>
+        <tr><th scope="row">Privacy</th><td>The band collects location and health readings.</td><td>Store only what's needed, protect the cloud account, and tell users what's collected.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="live-cta" id="live">
+  <div class="wrap">
+    <div class="live-card">
+      <div class="copy">
+        <h2>Follow the band live</h2>
+        <p><span class="status-dot" id="mini-dot"></span><span id="mini-status">Checking the band…</span></p>
+        <p>The live page reads the V1 band's GPS position and mode from Blynk every few seconds and shows them on a trail map.</p>
+        <a class="btn btn-oxide" href="live.html">Open live data</a>
+      </div>
+      <div class="photo" role="img" aria-label="Misty forest"></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About us</h2>
+      <p class="lede">TrailGuard started as a Section B project for the ICT &amp; Mechatronics project call, and is growing into a business.</p>
+    </div>
+    <div class="people" id="people"></div>
+    <div class="gaps">
+      <h3>We're looking for</h3>
+      <p>An electronics or PCB mentor, a mobile app developer, and someone with sales and business experience. If that's you, reach us through our GitHub or YouTube.</p>
+    </div>
+    <div class="team-links" id="team-links"></div>
+  </div>
+</section>
+
+<section class="plan photo" id="preorder">
+  <div class="wrap plan-grid">
+    <div>
+      <h2>Pre-order a band</h2>
+      <p class="lede" style="color:rgba(238,240,234,.85)">One payment, no monthly fee.</p>
+      <div class="price-list" id="price-list"></div>
+      <p class="note" style="color:rgba(238,240,234,.7)">Prices are planning estimates and may change before launch. Heart rate and SpO₂ are wellness readings, not medical measurements.</p>
+    </div>
+    <div class="qr-card">
+      <img src="assets/easypaisa-qr.png" alt="Easypaisa QR code for Abdul Sami Nizamani's account" width="716" height="716">
+      <ol>
+        <li>Open the Easypaisa app and choose Scan QR.</li>
+        <li>Scan this code and enter the price of the band or rental you want.</li>
+        <li>Keep your transaction ID — we'll ask for it to confirm your order.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top" style="color:var(--mist)"><img src="assets/logo.svg" alt="">TrailGuard</a>
+      <p style="margin-top:.8rem">A wearable safety band for hikers and trekkers in Pakistan.</p>
+      <p>TrailGuard is not a medical device or a guaranteed rescue service.</p>
+    </div>
+    <div>
+      <p>The prototype is based on the open Instructables build “TrailGuard: the Band That Watches Over You” (ayushmaan45, CC BY-NC-SA). Any commercial product will use our own design.</p>
+      <p id="photo-credits">Photos on Unsplash by Wolfgang Hasselmann, Josh Hild, Dominique Hicks, Simon Goetz and Amir Reza Mansouri.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

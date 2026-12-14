@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrailGuard — live data</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="live-page">
+
+<nav class="nav solid" aria-label="Main">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">TrailGuard</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <ul id="nav-links">
+    <li><a href="index.html#band">The band</a></li>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="index.html#business">Business</a></li>
+    <li><a href="index.html#roadmap">Roadmap</a></li>
+    <li><a href="index.html#team">About us</a></li>
+    <li><a href="index.html#preorder">Pre-order</a></li>
+    <li><a href="live.html" aria-current="page">Live data</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <div class="live-head">
+    <h1>Live from the band</h1>
+    <p style="margin:0"><span class="status-dot" id="dot"></span><span id="status">Connecting to Blynk…</span></p>
+  </div>
+
+  <div class="alert-banner" id="alert" role="alert"></div>
+  <div class="error-box" id="error" role="status"></div>
+
+  <div class="live-grid">
+    <div id="map" aria-label="Map of the band's position"></div>
+    <div class="readings">
+      <div class="reading">
+        <div class="k">Position</div>
+        <div class="v" id="pos">—</div>
+        <div class="s"><a id="gmaps" href="#" target="_blank" rel="noopener" hidden>Open in Google Maps</a></div>
+      </div>
+      <div class="reading">
+        <div class="k">Mode</div>
+        <div class="v" id="mode">—</div>
+      </div>
+      <div class="reading">
+        <div class="k">Last updated</div>
+        <div class="v" id="updated">—</div>
+        <div class="s" id="every"></div>
+      </div>
+      <div class="reading soon">
+        <div class="k">Heart rate · SpO₂ · Battery</div>
+        <div class="v">Coming soon</div>
+        <div class="s">These readings aren't sent to Blynk yet.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="js/live.js"></script>
+</body>
+</html>

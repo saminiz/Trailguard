@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TrailGuard logo">
+  <!-- shield -->
+  <path d="M32 3 L56 11 V30 C56 45 46 55 32 61 C18 55 8 45 8 30 V11 Z" fill="#1F2B1C"/>
+  <path d="M32 7.5 L52 14.2 V30 C52 42.6 43.8 51.2 32 56.6 C20.2 51.2 12 42.6 12 30 V14.2 Z" fill="#4A6332"/>
+  <!-- mountain ridge that turns into a heartbeat -->
+  <path d="M13 38 L22 27 L27 33 L32 22 L36 30 L39 30 L42 24 L45 36 L48 30 L52 30"
+        fill="none" stroke="#EEF0EA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- summit marker -->
+  <circle cx="32" cy="22" r="3.4" fill="#A0461F"/>
+</svg>
