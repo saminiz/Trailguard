@@ -38,7 +38,6 @@ Everything you're likely to change is in **`js/config.js`**:
 | Band prices (basic, student, Plus, rental) | `PRICES` |
 | Member bios, LinkedIn and GitHub links | `TEAM` (empty links are hidden) |
 
-Abdul Sami's bio comes from the business plan. Ridah's and Maryam's bios are **drafts** written from the project proposal. Please correct them.
 
 ### About the Blynk token
 
@@ -46,8 +45,4 @@ The site reads Blynk straight from the browser, so the device token is visible i
 
 Heart rate, SpO₂ and battery show "coming soon" until the band sends them to Blynk. To add them, create datastreams in Blynk, add the pins to `BLYNK.pins`, and show them in `js/live.js`.
 
-## Credits
 
-- Based on the open Instructables build "TrailGuard: the Band That Watches Over You" (ayushmaan45, CC BY-NC-SA), extended by our team.
-- 3D: [three.js](https://threejs.org). Map: [Leaflet](https://leafletjs.com) and © OpenStreetMap contributors.
-- Photos: Unsplash (see `assets/img/CREDITS.md`).
